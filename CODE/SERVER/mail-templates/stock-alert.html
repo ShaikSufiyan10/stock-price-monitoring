@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{subject}}</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px 10px 0 0;
+        }
+        .alert-container {
+            border: 1px solid #ddd;
+            border-radius: 0 0 10px 10px;
+            padding: 30px;
+            background: #f9f9f9;
+        }
+        .stock-info {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .price-highlight {
+            font-size: 28px;
+            font-weight: bold;
+            color: #e74c3c;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .symbol {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .condition {
+            padding: 5px 15px;
+            background: #ffeaa7;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: bold;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        .button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚨 Stock Price Alert</h1>
+        <p>Your monitored stock has reached the target price!</p>
+    </div>
+    
+    <div class="alert-container">
+        <p>Hello <strong>{{userName}}</strong>,</p>
+        
+        <div class="stock-info">
+            <h2>Stock: <span class="symbol">{{stockSymbol}}</span></h2>
+            <div class="price-highlight">
+                Current Price: ${{currentPrice}}
+            </div>
+            <p>
+                <span class="condition">{{condition}} ${{targetPrice}}</span>
+            </p>
+            <p><strong>Target Price:</strong> ${{targetPrice}}</p>
+            <p><strong>Condition:</strong> Alert when price goes {{condition}} ${{targetPrice}}</p>
+            <p><strong>Triggered At:</strong> {{triggeredAt}}</p>
+        </div>
+        
+        <p>This alert was triggered because <strong>{{stockSymbol}}</strong> reached ${{currentPrice}}, which is {{direction}} your target price of ${{targetPrice}}.</p>
+        
+        <p>
+            <a href="{{config.HOST}}/stocks/{{stockSymbol}}" class="button">
+                View Stock Details
+            </a>
+        </p>
+        
+        <div class="footer">
+            <p>This is an automated notification from your Stock Monitoring System.</p>
+            <p>If you wish to manage your alerts, please visit your dashboard.</p>
+            <p><a href="{{config.HOST}}/alerts">Manage Alerts</a></p>
+        </div>
+    </div>
+</body>
+</html>
